@@ -10,7 +10,7 @@ const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Contact Us", href: "/contact" },
-  { label: "ReguPulse", href: "/regulatory-app" },
+  { label: "ReguPulse", href: "/regupulse" },
 ];
 
 const services = [

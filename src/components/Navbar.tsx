@@ -9,7 +9,7 @@ const links = [
   { href: "/", label: "Home", title: "HUJ Consulting – Regulatory & Compliance Home" },
   { href: "/about", label: "About", title: "About HUJ Technologies – Our Mission, Vision & Approach" },
   { href: "/services", label: "Services", title: "Regulatory, QMS & Compliance Services" },
-  { href: "/regulatory-app", label: "ReguPulse", title: "ReguPulse, AI-Powered Regulatory App – HUJ Consulting" },
+  { href: "/regupulse", label: "ReguPulse", title: "ReguPulse, AI-Powered Regulatory App – HUJ Consulting" },
   // { href: "/products", label: "Our Products", title: "HUJ Consulting Products – Regulatory Software & Tools" },
   { href: "/contact", label: "Contact", title: "Contact HUJ Consulting" },
 ];
@@ -23,7 +23,7 @@ const solidPages: Record<string, string> = {
   "/terms-of-use": "#09183C",
   "/cookie-policy": "#09183C",
   "/disclaimer": "#09183C",
-  "/regulatory-app": "#09183C",
+  "/regupulse": "#09183C",
 };
 
 export default function Navbar() {

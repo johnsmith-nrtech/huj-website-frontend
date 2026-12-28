@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 const stats = [
-  { icon: Globe, value: "20+", label: "Regulatory Authorities Mapped", href: "/regulatory-app" },
+  { icon: Globe, value: "20+", label: "Regulatory Authorities Mapped", href: "/regupulse" },
   { icon: Layers, value: "9", label: "Core Service Offerings" },
   // { icon: ShieldCheck, value: "24/7", label: "AI-Powered Monitoring" },
 ];

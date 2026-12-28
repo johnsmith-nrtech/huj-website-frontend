@@ -32,9 +32,14 @@ const bodyFont = IBM_Plex_Sans({
   variable: "--font-body",
 });
 
-const stores = [
+// Add an href once the app is live in a store; without one the badge shows as "Launching soon"
+const stores: { name: string; badge: string; href?: string }[] = [
   { name: "App Store", badge: "/images/app-store-badge.svg" },
-  { name: "Google Play", badge: "/images/google-play-badge.svg" },
+  {
+    name: "Google Play",
+    badge: "/images/google-play-badge.svg",
+    href: "https://play.google.com/store/apps/details?id=com.netroots.regulatory&pcampaignid=web_share",
+  },
 ];
 
 // Display font for big headings, Arial bold for section headings (same as Home and About)
@@ -44,7 +49,7 @@ const ARIAL = "font-[family-name:Arial,Helvetica,sans-serif]";
 /* ---------- SEO ---------- */
 
 const SITE_URL = "https://hujconsulting.com"; // change if your domain differs
-const PATH = "/regulatory-app";
+const PATH = "/regupulse";
 const APP_NAME = "Medical Device Compliance";
 const DESCRIPTION =
   "FDA, ISO 13485, EU MDR and more in one app: search requirements, see expert-reviewed mappings across markets and compare them side by side.";
@@ -434,27 +439,45 @@ export default function RegulatoryAppPage() {
       </section>
 
 
-      {/* 4b. App stores – launching soon */}
+      {/* 4b. App stores */}
       <section aria-labelledby="stores-heading" className="bg-[#09183c] px-5 py-10 text-center text-white md:py-12">
         <h2 id="stores-heading" className="sr-only">
           {APP_NAME} app on the App Store and Google Play
         </h2>
-        <p className="mb-6 text-lg font-bold uppercase tracking-[0.3em] text-white md:text-xl">Launching soon</p>
         <Reveal>
           <ul className="flex flex-wrap items-center justify-center gap-5 md:gap-8">
-            
-            {stores.map((s) => (
-              <li key={s.name}>
+            {stores.map((s) => {
+              const badge = (
                 <Image
                   src={s.badge}
-                  alt={`${s.name} – launching soon`}
+                  alt={s.href ? `Get the app on ${s.name}` : `${s.name} – launching soon`}
                   width={200}
                   height={60}
                   unoptimized
                   className="block aspect-[27/8] w-[200px] object-cover md:w-[200px]"
                 />
-              </li>
-            ))}
+              );
+
+              return (
+                <li key={s.name}>
+                  <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-white">
+                    {s.href ? "Available now" : "Launching soon"}
+                  </p>
+                  {s.href ? (
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block transition hover:opacity-80"
+                    >
+                      {badge}
+                    </a>
+                  ) : (
+                    badge
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
       </section>
