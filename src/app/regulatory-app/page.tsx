@@ -50,11 +50,11 @@ const DESCRIPTION =
   "FDA, ISO 13485, EU MDR and more in one app: search requirements, see expert-reviewed mappings across markets and compare them side by side.";
 
 export const metadata: Metadata = {
-  title: "Regulatory App | HUJ Consulting",
+  title: "ReguPulse | HUJ Consulting",
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PATH}` },
   openGraph: {
-    title: "Regulatory App | HUJ Consulting",
+    title: "ReguPulse | HUJ Consulting",
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     siteName: "HUJ Consulting",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Regulatory App | HUJ Consulting",
+    title: "ReguPulse | HUJ Consulting",
     description: DESCRIPTION,
   },
 };
@@ -73,7 +73,7 @@ const jsonLd = {
     {
       "@type": "WebPage",
       "@id": `${SITE_URL}${PATH}#webpage`,
-      name: "Regulatory App | HUJ Consulting",
+      name: "ReguPulse | HUJ Consulting",
       url: `${SITE_URL}${PATH}`,
       description: DESCRIPTION,
       about: { "@id": `${SITE_URL}${PATH}#app` },
@@ -93,7 +93,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Regulatory App", item: `${SITE_URL}${PATH}` },
+        { "@type": "ListItem", position: 2, name: "ReguPulse", item: `${SITE_URL}${PATH}` },
       ],
     },
   ],

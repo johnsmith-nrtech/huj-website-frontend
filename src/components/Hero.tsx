@@ -164,7 +164,7 @@ export default function Hero() {
                   {href ? (
                     <Link
                       href={href}
-                      title={`${label} – see our Regulatory App`}
+                      title={`${label} – see our ReguPulse app`}
                       className="group flex items-center gap-3 rounded-lg"
                     >
                       {content}
