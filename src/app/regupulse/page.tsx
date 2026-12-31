@@ -445,6 +445,13 @@ export default function RegulatoryAppPage() {
           {APP_NAME} app on the App Store and Google Play
         </h2>
         <Reveal>
+          <Image
+            src="/images/regupulse-logo.png"
+            alt="ReguPulse app logo"
+            width={88}
+            height={88}
+            className="mx-auto mb-7 h-20 w-20 rounded-[22.5%] ring-1 ring-white/25 md:h-[88px] md:w-[88px]"
+          />
           <ul className="flex flex-wrap items-center justify-center gap-5 md:gap-8">
             {stores.map((s) => {
               const badge = (
