@@ -32,12 +32,17 @@ const bodyFont = IBM_Plex_Sans({
   variable: "--font-body",
 });
 
-// Add an href once the app is live in a store; without one the badge shows as "Launching soon"
-const stores: { name: string; badge: string; href?: string }[] = [
-  { name: "App Store", badge: "/images/app-store-badge.svg" },
+const stores = [
+  {
+    name: "App Store",
+    badge: "/images/app-store-badge.svg",
+    alt: "Download ReguPulse on the App Store",
+    href: "https://apps.apple.com/us/app/regupulse/id6851745475",
+  },
   {
     name: "Google Play",
     badge: "/images/google-play-badge.svg",
+    alt: "Get ReguPulse on Google Play",
     href: "https://play.google.com/store/apps/details?id=com.netroots.regulatory&pcampaignid=web_share",
   },
 ];
@@ -50,7 +55,7 @@ const ARIAL = "font-[family-name:Arial,Helvetica,sans-serif]";
 
 const SITE_URL = "https://hujconsulting.com"; // change if your domain differs
 const PATH = "/regupulse";
-const APP_NAME = "Medical Device Compliance";
+const APP_NAME = "ReguPulse";
 const DESCRIPTION =
   "FDA, ISO 13485, EU MDR and more in one app: search requirements, see expert-reviewed mappings across markets and compare them side by side.";
 
@@ -279,7 +284,7 @@ export default function RegulatoryAppPage() {
           <div>
             <Reveal>
               <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#35d9c4]">
-                Medical Device Compliance App
+                ReguPulse App
               </p>
             </Reveal>
             <Reveal delay={150}>
@@ -450,41 +455,24 @@ export default function RegulatoryAppPage() {
             alt="ReguPulse app logo"
             width={88}
             height={88}
-            className="mx-auto mb-7 h-20 w-20 rounded-[22.5%] ring-1 ring-white/25 md:h-[88px] md:w-[88px]"
+            className="mx-auto mb-5 h-20 w-20 rounded-[22.5%] ring-1 ring-white/25 md:h-[88px] md:w-[88px]"
           />
+          <p className="mb-6 text-lg font-bold uppercase tracking-[0.3em] text-white md:text-xl">Available now</p>
           <ul className="flex flex-wrap items-center justify-center gap-5 md:gap-8">
-            {stores.map((s) => {
-              const badge = (
-                <Image
-                  src={s.badge}
-                  alt={s.href ? `Get the app on ${s.name}` : `${s.name} – launching soon`}
-                  width={200}
-                  height={60}
-                  unoptimized
-                  className="block aspect-[27/8] w-[200px] object-cover md:w-[200px]"
-                />
-              );
-
-              return (
-                <li key={s.name}>
-                  <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-white">
-                    {s.href ? "Available now" : "Launching soon"}
-                  </p>
-                  {s.href ? (
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block transition hover:opacity-80"
-                    >
-                      {badge}
-                    </a>
-                  ) : (
-                    badge
-                  )}
-                </li>
-              );
-            })}
+            {stores.map((s) => (
+              <li key={s.name}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="block transition hover:opacity-80">
+                  <Image
+                    src={s.badge}
+                    alt={s.alt}
+                    width={200}
+                    height={60}
+                    unoptimized
+                    className="block aspect-[27/8] w-[200px] object-cover md:w-[200px]"
+                  />
+                </a>
+              </li>
+            ))}
           </ul>
         </Reveal>
       </section>
